@@ -1,0 +1,26 @@
+/* Progress layer — visual only. Nothing here talks to a network. */
+.pgbar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff}
+.pgbar__in{max-width:1120px;padding:.42rem clamp(1rem,3.5vw,3rem);display:flex;align-items:center;gap:.6rem}
+.pgbar__meter{flex:0 0 clamp(90px,18vw,190px);height:.42rem;background:#22405A;border-radius:3px;overflow:hidden}
+.pgbar__meter>span{display:block;height:100%;width:0;background:#7FD3B6;border-radius:3px;transition:width .35s ease}
+.pgbar__t{font-family:var(--mono);font-size:.63rem;letter-spacing:.04em;color:#C6D6DE;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.pgbar__sp{flex:1 1 auto}
+.pgbar__s{font-family:var(--mono);font-size:.6rem;color:#8FA9BA;white-space:nowrap}
+.pgbar__s--warn{color:#F0B7A0}
+.pgbar__b{font-family:var(--display);font-size:.7rem;font-weight:600;background:transparent;color:#C6D6DE;
+ border:1px solid #2A4964;border-radius:14px;padding:.16rem .6rem;cursor:pointer;transition:.15s;flex:0 0 auto}
+.pgbar__b:hover{background:#17324A;color:#fff;border-color:#3C6285}
+.pgbar__b:focus-visible{outline:2px solid #7FD3B6;outline-offset:2px}
+.tabbar{top:1.55rem}
+.rail a .pg{margin-left:auto;font-family:var(--mono);font-size:.56rem;font-weight:600;padding:.05rem .3rem;
+ border-radius:8px;flex:0 0 auto}
+.rail a .pg:empty{display:none}
+.pg--done{background:var(--verd);color:#fff}
+.pg--part{background:var(--sand-deep);color:var(--ink-soft)}
+.pgt{width:100%;border-collapse:collapse;font-size:.82rem;margin:.6rem 0 0}
+.pgt th{font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--ink-faint);text-align:left;padding:.3rem .4rem;border-bottom:1px solid var(--rule)}
+.pgt td{padding:.3rem .4rem;border-bottom:1px solid var(--rule-soft)}
+.pgt td.n,.pgt th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.pgbar__t{display:none}}

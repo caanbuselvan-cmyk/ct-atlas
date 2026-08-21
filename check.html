@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CT Atlas — setup check</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:0 auto;
+      padding:2rem 1.25rem;line-height:1.55;color:#14202B}
+ h1{font-size:1.5rem;margin:0 0 .3rem} .sub{color:#5A6E7D;margin:0 0 1.6rem}
+ .r{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid #DDE4E3;
+    border-radius:6px;margin-bottom:.5rem;background:#fff}
+ .r b{display:block} .r small{color:#5A6E7D}
+ .i{flex:0 0 1.5rem;height:1.5rem;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;color:#fff;font-size:.85rem;font-weight:700}
+ .ok .i{background:#1F6F5C} .no .i{background:#8C2F39} .wa .i{background:#9A7729}
+ .ok{background:#F2F8F5;border-color:#BEDACF} .no{background:#FBF3F4;border-color:#E0C3C6}
+ .wa{background:#FCF8EF;border-color:#E4D6AF}
+ a.btn{display:inline-block;margin-top:1.2rem;background:#0E2434;color:#fff;padding:.55rem 1.1rem;
+       border-radius:20px;text-decoration:none;font-weight:600}
+ code{background:#EEF2F1;padding:.1rem .3rem;border-radius:3px;font-size:.88em}
+</style></head><body>
+<h1>CT Atlas — setup check</h1>
+<p class="sub">Confirms the site is serving correctly. There is no backend to configure — this only
+verifies the files and your browser.</p>
+<div id="out"></div>
+<a class="btn" href="./index.html">Open the course &rarr;</a>
+<script>
+var out=document.getElementById("out");
+function row(state,title,detail){
+  out.insertAdjacentHTML("beforeend",
+    '<div class="r '+state+'"><span class="i">'+(state==="ok"?"\u2713":state==="wa"?"!":"\u2715")+
+    '</span><span><b>'+title+'</b><small>'+detail+'</small></span></div>');
+}
+// 1 protocol
+if(location.protocol==="https:") row("ok","Served over HTTPS","GitHub Pages is delivering the site securely.");
+else if(location.protocol==="file:") row("wa","Opened from disk","Works, but open it from the Pages URL to share it. Some browsers restrict local storage on file://.");
+else row("wa","Served over "+location.protocol,"Fine for local testing.");
+// 2 storage
+try{localStorage.setItem("__t","1");localStorage.removeItem("__t");
+  row("ok","Local storage available","Quiz progress will be remembered in this browser under the key <code>ct-atlas-progress-v1</code>.");}
+catch(e){row("wa","Local storage blocked","The course works, but progress will not be kept. Usually private browsing or a strict privacy setting.");}
+// 3 course file
+fetch("./index.html",{method:"HEAD"}).then(function(r){
+  r.ok?row("ok","index.html found","The course page is present at the site root.")
+      :row("no","index.html missing","Upload index.html to the repository root.");
+}).catch(function(){row("no","Could not reach index.html","Check the file is committed at the repository root.");});
+// 4 progress layer
+["app/progress.js","app/progress.css"].forEach(function(p){
+  fetch("./"+p,{method:"HEAD"}).then(function(r){
+    r.ok?row("ok",p+" found","")
+        :row("wa",p+" missing","The course still works; only progress tracking is lost.");
+  }).catch(function(){row("wa",p+" unreachable","");});
+});
+// 5 pdfs
+fetch("./pdf/UAE_CT_01_Full_Course.pdf",{method:"HEAD"}).then(function(r){
+  r.ok?row("ok","PDFs found","Shareable directly, e.g. <code>/pdf/UAE_CT_01_Full_Course.pdf</code>.")
+      :row("wa","PDFs not uploaded","Optional. Add the pdf/ folder if you want downloadable copies.");
+}).catch(function(){row("wa","PDFs not uploaded","Optional.");});
+</script></body></html>
